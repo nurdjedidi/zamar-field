@@ -1,25 +1,24 @@
 {
   "expo": {
-    "name": "zamar-field",
+    "name": "Zamar Field",
     "slug": "zamar-field",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "zamarfield",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Zamar Field utilise la caméra pour documenter les collectes terrain hors ligne.",
+        "NSLocationWhenInUseUsageDescription": "Zamar Field utilise votre position pour géolocaliser automatiquement les fiches terrain."
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.nur_djedd.zamarfield"
     },
     "web": {
       "output": "static",
@@ -28,17 +27,37 @@
     "plugins": [
       "expo-router",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Zamar Field utilise la caméra pour capturer des médias liés aux données terrain.",
+          "microphonePermission": "Le micro sera utilisé plus tard pour le mode interview."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Zamar Field utilise la position pour géolocaliser rapidement les fiches terrain."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#060b16",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#060b16"
           }
         }
-      ]
+      ],
+      "@maplibre/maplibre-react-native",
+      "expo-font",
+      "expo-image",
+      "expo-sqlite",
+      "expo-web-browser",
+      "expo-audio",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

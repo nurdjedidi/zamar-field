@@ -1,53 +1,104 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
+import { DarkTheme as NavigationDarkTheme, type Theme } from '@react-navigation/native';
+import { MD3DarkTheme, configureFonts, type MD3Theme } from 'react-native-paper';
 import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: '#f6f8ff',
+    background: '#060b16',
+    surface: '#10182a',
+    surfaceVariant: '#16233b',
+    tint: '#67e8f9',
+    accent: '#8ab4ff',
+    icon: '#8ea3c6',
+    tabIconDefault: '#567090',
+    tabIconSelected: '#67e8f9',
+    border: '#20304d',
+    danger: '#ff8a80',
+    success: '#5ce1a5',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: '#f6f8ff',
+    background: '#060b16',
+    surface: '#10182a',
+    surfaceVariant: '#16233b',
+    tint: '#67e8f9',
+    accent: '#8ab4ff',
+    icon: '#8ea3c6',
+    tabIconDefault: '#567090',
+    tabIconSelected: '#67e8f9',
+    border: '#20304d',
+    danger: '#ff8a80',
+    success: '#5ce1a5',
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
-    sans: 'normal',
+    sans: 'sans-serif',
     serif: 'serif',
-    rounded: 'normal',
+    rounded: 'sans-serif-medium',
     mono: 'monospace',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    sans: "'Avenir Next', 'Segoe UI', sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    rounded: "'Trebuchet MS', 'Segoe UI', sans-serif",
+    mono: "'SFMono-Regular', Consolas, monospace",
   },
 });
+
+export const paperTheme: MD3Theme = {
+  ...MD3DarkTheme,
+  colors: {
+    ...MD3DarkTheme.colors,
+    primary: Colors.dark.tint,
+    onPrimary: '#021018',
+    secondary: Colors.dark.accent,
+    background: Colors.dark.background,
+    surface: Colors.dark.surface,
+    surfaceVariant: Colors.dark.surfaceVariant,
+    outline: Colors.dark.border,
+    error: Colors.dark.danger,
+    onSurface: Colors.dark.text,
+    onSurfaceVariant: '#91a0bb',
+  },
+  fonts: configureFonts({
+    config: {
+      displayLarge: { fontFamily: Fonts.rounded, letterSpacing: -0.6 },
+      displayMedium: { fontFamily: Fonts.rounded, letterSpacing: -0.4 },
+      displaySmall: { fontFamily: Fonts.rounded },
+      headlineLarge: { fontFamily: Fonts.rounded },
+      headlineMedium: { fontFamily: Fonts.rounded },
+      headlineSmall: { fontFamily: Fonts.rounded },
+      titleLarge: { fontFamily: Fonts.sans },
+      titleMedium: { fontFamily: Fonts.sans },
+      titleSmall: { fontFamily: Fonts.sans },
+      bodyLarge: { fontFamily: Fonts.sans },
+      bodyMedium: { fontFamily: Fonts.sans },
+      bodySmall: { fontFamily: Fonts.sans },
+      labelLarge: { fontFamily: Fonts.sans },
+      labelMedium: { fontFamily: Fonts.sans },
+      labelSmall: { fontFamily: Fonts.sans },
+    },
+  }),
+};
+
+export const navigationTheme: Theme = {
+  ...NavigationDarkTheme,
+  colors: {
+    ...NavigationDarkTheme.colors,
+    primary: Colors.dark.tint,
+    background: Colors.dark.background,
+    card: Colors.dark.surface,
+    text: Colors.dark.text,
+    border: Colors.dark.border,
+    notification: Colors.dark.accent,
+  },
+};

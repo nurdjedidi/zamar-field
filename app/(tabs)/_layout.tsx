@@ -1,33 +1,79 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Platform } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const insets = useSafeAreaInsets();
+  const palette = Colors[colorScheme ?? 'light'];
+  const bottomInset = Math.max(insets.bottom, Platform.OS === 'ios' ? 10 : 12);
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: palette.tint,
+        tabBarInactiveTintColor: palette.tabIconDefault,
         headerShown: false,
+        sceneStyle: {
+          backgroundColor: palette.background,
+        },
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: palette.surface,
+          borderTopWidth: 1,
+          borderTopColor: palette.border,
+          height: 64 + insets.bottom,
+          paddingBottom: insets.bottom + 8,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600',
+        },
       }}>
       <Tabs.Screen
-        name="index"
+        name="collect"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Collect',
+          tabBarIcon: ({ color, focused }) => (
+            <MaterialCommunityIcons
+              size={24}
+              name={focused ? 'clipboard-list' : 'clipboard-list-outline'}
+              color={color}
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="index"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Map',
+          tabBarIcon: ({ color, focused }) => (
+            <MaterialCommunityIcons
+              size={24}
+              name={focused ? 'map-marker-radius' : 'map-outline'}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="camera"
+        options={{
+          title: 'Camera',
+          tabBarIcon: ({ color, focused }) => (
+            <MaterialCommunityIcons
+              size={24}
+              name={focused ? 'camera' : 'camera-outline'}
+              color={color}
+            />
+          ),
         }}
       />
     </Tabs>

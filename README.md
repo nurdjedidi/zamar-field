@@ -1,50 +1,173 @@
-# Welcome to your Expo app 👋
+# Zamar Field
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![Expo](https://img.shields.io/badge/Expo-55-111827?style=for-the-badge&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.83-06b6d4?style=for-the-badge&logo=react&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-local-2563eb?style=for-the-badge&logo=sqlite&logoColor=white)
+![MapLibre](https://img.shields.io/badge/MapLibre-mobile-14b8a6?style=for-the-badge)
 
-## Get started
+Zamar Field is the mobile field app inside the broader Zamar Relief project.
 
-1. Install dependencies
+It is designed as an offline-first tool for field teams who need to capture information quickly, attach location and media, and review records on a map without depending on constant connectivity.
 
-   ```bash
-   npm install
-   ```
+## Focus
 
-2. Start the app
+The app direction currently centers on:
 
-   ```bash
-   npx expo start
-   ```
+- offline field data collection
+- automatic or assisted GPS context
+- photo, video, and interview-oriented capture
+- local storage with SQLite
+- map-based review of collected records
+- a calm, field-friendly mobile experience
 
-In the output, you'll find options to open the app in a
+## Why It Exists
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Zamar Field is meant to stay useful when conditions are not ideal:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- low connectivity
+- fast-moving field work
+- sensitive operational contexts
+- mixed media collection in one place
 
-## Get a fresh project
+## Tech Stack
 
-When you're ready, run:
+- Expo
+- React Native
+- Expo Router
+- React Native Paper
+- Expo SQLite
+- MapLibre React Native
+
+## Open Source
+
+Zamar Field is intended to be an open-source project.
+
+That means anyone can study the code, suggest improvements, report issues, and contribute changes that make the app more useful in real field conditions.
+
+## License
+
+Zamar Field is released under the MIT License.
+
+See [LICENSE](./LICENSE).
+
+## Quick Start
 
 ```bash
-npm run reset-project
+npm install
+npm run dev
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Scripts
 
-## Learn more
+Install dependencies:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Run the development server:
 
-## Join the community
+```bash
+npm run dev
+```
 
-Join our community of developers creating universal apps.
+Open Android:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android
+```
+
+Open iOS:
+
+```bash
+npm run ios
+```
+
+Run web preview:
+
+```bash
+npm run web
+```
+
+Lint the project:
+
+```bash
+npm run lint
+```
+
+Build Android debug APK:
+
+```bash
+npm run build:apk-dev
+```
+
+Build Android release APK:
+
+```bash
+npm run build:apk-prod
+```
+
+Build Android App Bundle:
+
+```bash
+npm run build:aab
+```
+
+## Project Structure
+
+Main folders you will touch most often:
+
+- `app/`: Expo Router screens and navigation structure
+- `components/`: shared UI and domain components
+- `providers/`: app state and data coordination
+- `services/`: field, media, export, and location logic
+- `data/`: local database and persistence helpers
+- `types/`: shared app types
+- `assets/`: visual and local data assets
+
+## Contributing
+
+Contributions are welcome.
+
+You can help by contributing:
+
+- bug fixes
+- UI improvements
+- field workflow ideas
+- performance work
+- mapping and offline improvements
+- documentation
+
+### Basic contribution flow
+
+1. Fork the project or clone your working copy.
+2. Create a focused branch for one change.
+3. Make the change with clear, readable code.
+4. Test the change locally when possible.
+5. Open a pull request with a short explanation of the problem and the solution.
+
+### Good contribution guidelines
+
+- Keep changes scoped and easy to review.
+- Prefer practical improvements over unnecessary complexity.
+- Respect the offline-first and field-first nature of the app.
+- If a change affects data capture, mapping, or media workflows, explain the user impact clearly.
+- Update docs when behavior changes.
+
+### If you are not writing code
+
+You can still contribute by:
+
+- reporting bugs
+- suggesting better field flows
+- sharing humanitarian use cases
+- reviewing UX friction
+- helping improve docs and wording
+
+## Context
+
+`zamar-field` is one product surface inside the larger Zamar Relief initiative.
+
+If you need the broader project framing, see the root README:
+
+- [../README.md](../README.md)

@@ -1,0 +1,2 @@
+# Settlement labels and localities.
+nwr/place=city,town,village,hamlet,suburb,neighbourhood,quarter,isolated_dwelling

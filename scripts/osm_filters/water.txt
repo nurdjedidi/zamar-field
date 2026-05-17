@@ -1,0 +1,5 @@
+# Water access points and related field infrastructure.
+nwr/amenity=drinking_water,watering_place
+nwr/man_made=water_well,water_tap,water_tower,storage_tank
+nwr/natural=spring
+nwr/waterway=water_point

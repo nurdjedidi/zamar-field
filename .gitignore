@@ -41,3 +41,15 @@ app-example
 # generated native folders
 /ios
 /android
+
+# OSM pipeline inputs and build artifacts
+*.osm.pbf
+*.osm.xml
+*.geojsonseq
+*.geojsonl
+*.ndjson
+*.mbtiles
+*.pmtiles
+osm-build/
+admin-build/
+boundaries/

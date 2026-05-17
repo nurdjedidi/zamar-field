@@ -1,98 +1,154 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button, FAB, Surface, Text } from 'react-native-paper';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { FieldMap } from '@/components/field-map';
+import { RecordCard } from '@/components/record-card';
+import { Colors } from '@/constants/theme';
+import { useFieldData } from '@/providers/field-data-provider';
+import { useMapSelection } from '@/providers/map-selection-provider';
+import type { FieldRecord } from '@/types/field';
 
-export default function HomeScreen() {
+export default function MapScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { records, getRecord, removeRecord } = useFieldData();
+  const { selectedRecordId, focusedCoordinates, isDetailPanelOpen, selectRecord, clearSelection } =
+    useMapSelection();
+  const selectedRecord = selectedRecordId ? getRecord(selectedRecordId) : null;
+  const panelBottom = 104 + Math.max(insets.bottom, 10);
+
+  async function confirmDelete(record: FieldRecord) {
+    Alert.alert('Delete Record', 'This will permanently remove the record and its local media.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          await removeRecord(
+            record.id,
+            record.media.map((media) => media.uri)
+          );
+          clearSelection();
+        },
+      },
+    ]);
+  }
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.screen}>
+      <FieldMap
+        style={StyleSheet.absoluteFill}
+        records={records}
+        selectedRecordId={selectedRecordId}
+        focusedCoordinates={focusedCoordinates}
+        onSelectRecord={(record) => {
+          if (!record.location) {
+            return;
+          }
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          selectRecord(record.id, [record.location.longitude, record.location.latitude]);
+        }}
+      />
+
+      <View style={[styles.topOverlay, { paddingTop: insets.top + 12 }]}>
+        <Surface style={styles.headerPill} elevation={0}>
+          <Text variant="titleMedium" style={styles.headerTitle}>
+            Zamar Field
+          </Text>
+        </Surface>
+      </View>
+
+      {isDetailPanelOpen && selectedRecord && (
+        <Surface style={[styles.detailPanel, { bottom: panelBottom }]} elevation={0}>
+          <View style={styles.detailHeader}>
+            <View style={styles.detailTitleWrap}>
+              <Text variant="labelLarge" style={styles.detailKicker}>
+                Selected point
+              </Text>
+              <Text variant="titleLarge" style={{ color: '#ffffff' }}>Field detail</Text>
+            </View>
+            <Button compact onPress={clearSelection}>
+              Close
+            </Button>
+          </View>
+
+          <RecordCard
+            record={selectedRecord}
+            onEdit={() => router.push({ pathname: '/collect', params: { id: selectedRecord.id } })}
+            onDelete={confirmDelete}
+          />
+        </Surface>
+      )}
+
+      {!isDetailPanelOpen ? (
+        <FAB
+          icon="plus"
+          style={styles.fab}
+          onPress={() => router.push('/collect')}
+        />
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  detailHeader: {
     alignItems: 'center',
-    gap: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 16,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  detailKicker: {
+    color: '#67e8f9',
+    fontWeight: '900',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
+  detailPanel: {
+    backgroundColor: 'rgba(9, 15, 28, 0.92)',
+    borderColor: 'rgba(103, 232, 249, 0.15)',
+    borderRadius: 32,
+    borderWidth: 1,
+    left: 12,
+    padding: 20,
+    position: 'absolute',
+    right: 12,
+  },
+  detailTitleWrap: {
+    gap: 4,
+  },
+  fab: {
+    bottom: 24,
+    backgroundColor: '#67e8f9',
+    position: 'absolute',
+    right: 16,
+    borderRadius: 18,
+  },
+  headerPill: {
+    backgroundColor: 'rgba(5, 8, 14, 0.85)',
+    borderColor: 'rgba(103, 232, 249, 0.2)',
+    borderRadius: 24,
+    borderWidth: 1,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  headerTitle: {
+    color: '#67e8f9',
+    fontWeight: '900',
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+  },
+  screen: {
+    backgroundColor: '#04070d',
+    flex: 1,
+  },
+  topOverlay: {
+    alignItems: 'center',
     left: 0,
     position: 'absolute',
+    right: 0,
+    zIndex: 10,
   },
 });

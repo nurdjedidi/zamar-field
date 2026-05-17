@@ -1,0 +1,2 @@
+# Roads, tracks and access lines that matter for field logistics.
+w/highway=motorway,trunk,primary,secondary,tertiary,unclassified,residential,service,living_street,road,track,path,footway,bridleway,cycleway

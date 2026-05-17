@@ -1,0 +1,4 @@
+# Health facilities and frontline care points.
+nwr/amenity=hospital,clinic,doctors,pharmacy,dentist
+nwr/healthcare
+nwr/health_facility:type
